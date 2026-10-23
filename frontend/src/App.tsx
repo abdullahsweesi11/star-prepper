@@ -5,28 +5,36 @@ import Questions from "./pages/Questions"
 import Header from "./myComponents/Header"
 import ProtectedRoute from "./myComponents/ProtectedRoute"
 import { AuthProvider } from "./context/AuthContext"
+import {
+    QueryClient,
+    QueryClientProvider
+} from "@tanstack/react-query"
+
+const queryClient = new QueryClient()
 
 function App() {
     return (
-        <AuthProvider>
-            <BrowserRouter>
-                <Header />
-                <Routes>
-                    <Route index element={<Home />} />
+        <BrowserRouter>
+            <QueryClientProvider client={queryClient}>
+                <AuthProvider>
+                    <Header />
+                    <Routes>
+                        <Route index element={<Home />} />
 
-                    <Route path="/dashboard" element={
-                        <ProtectedRoute>
-                            <Dashboard />
-                        </ProtectedRoute>
-                    } />
-                    <Route path="/questions" element={
-                        <Questions />
-                    } />
+                        <Route path="/dashboard" element={
+                            <ProtectedRoute>
+                                <Dashboard />
+                            </ProtectedRoute>
+                        } />
+                        <Route path="/questions" element={
+                            <Questions />
+                        } />
 
-                    <Route path="*" element={<div>Not found</div>} />
-                </Routes>
-            </BrowserRouter>
-        </AuthProvider>
+                        <Route path="*" element={<div>Not found</div>} />
+                    </Routes>
+                </AuthProvider>
+            </QueryClientProvider>
+        </BrowserRouter>
     )
 }
 

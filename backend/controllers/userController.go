@@ -9,7 +9,11 @@ import (
 )
 
 func GetCurrentUser(c *gin.Context) {
-	user := c.MustGet("currentUser").(models.User)
+	user, ok := c.MustGet("currentUser").(models.User)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "user not authenticated"})
+		return
+	}
 
 	c.JSON(http.StatusOK, gin.H{
 		"user": map[string]string{"email": user.Email},

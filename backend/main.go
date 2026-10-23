@@ -65,5 +65,8 @@ func main() {
 
 	authGroup.GET("/me", middleware.ProtectedMiddleware(), controllers.GetCurrentUser)
 
+	storyGroup := router.Group("/story")
+	storyGroup.GET("/", middleware.ProtectedMiddleware(), controllers.GetStories)
+
 	router.Run("localhost:8080")
 }
