@@ -16,7 +16,7 @@ func AuthMiddleware() gin.HandlerFunc {
 		var credentials models.AuthModel
 
 		if err := c.ShouldBindJSON(&credentials); err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid auth body structure"})
+			c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("invalid auth body structure (%v)", err)})
 			c.Abort()
 			return
 		}

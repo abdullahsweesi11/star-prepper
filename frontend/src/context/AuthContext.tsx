@@ -14,28 +14,28 @@ export function AuthProvider({ children }) {
             .finally(() => setLoading(false))
     }, [])
 
-    const login = async (email: string, password: string): Promise<{success: boolean}> => {
+    const login = async (email: string, password: string): Promise<{success: boolean, message: String}> => {
         try {
             const response = await api.post("/auth/login", { email, password })
 
             const user = response?.data?.user
             if (!user) {
                 console.error("Login failed: Invalid response received from server")
-                return {success: false}
+                return {success: false, message: "Unexpected server response"}
             }
             setUser(response.data.user)
             console.log("Login successful")
-            return {success: true}
+            return {success: true, message: "Login successful"}
         }
         catch (error) {
-            const errorMessage = error.response?.data?.message || error.message || "Unexpected error occurred"
+            const errorMessage = error.response?.data?.error || error.message || "Unexpected error occurred"
             console.error("Login failed:", errorMessage)
 
-            return {success: false}
+            return {success: false, message: errorMessage}
         }
     }
 
-    const register = async (email: string, password: string): Promise<{success:boolean}> =>
+    const register = async (email: string, password: string): Promise<{success:boolean,message:String}> =>
     {
         try {
             const response = await api.post("/auth/register", { email, password })
@@ -43,17 +43,18 @@ export function AuthProvider({ children }) {
             const user = response?.data?.user
             if (!user) {
                 console.error("Registration failed: Invalid response received from server")
-                return {success: false}
+                return {success: false, message: "Unexpected server response"}
             }
             setUser(response.data.user)
             console.log("Registration successful")
-            return {success: true}
+            return {success: true, message: "Registration success"}
         }
         catch (error) {
-            const errorMessage = error.response?.data?.message || error.message || "Unexpected error occurred"
-            console.error("Login failed:", errorMessage)
+            console.log(error.response)
+            const errorMessage = error.response?.data?.error || error.message || "Unexpected error occurred"
+            console.error("Registration failed:", errorMessage)
 
-            return {success: false}
+            return {success: false, message: errorMessage}
         }
     }
 

@@ -24,7 +24,6 @@ export default function Dashboard() {
     })
 
     return <div className="py-10 px-20">
-        <div>
             <header className="flex justify-between mb-2">
                 <h2>My Stories</h2>
                 <Button
@@ -98,6 +97,5 @@ export default function Dashboard() {
                     </CardHeader>
                 </Card>
             </div> */}
-        </div>
     </div>
 }

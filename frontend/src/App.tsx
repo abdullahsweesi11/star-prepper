@@ -3,6 +3,7 @@ import Dashboard from "./pages/Dashboard"
 import Home from "./pages/Home"
 import Questions from "./pages/Questions"
 import Header from "./myComponents/Header"
+import CreateStory from "./pages/stories/CreateStory"
 import ProtectedRoute from "./myComponents/ProtectedRoute"
 import { AuthProvider } from "./context/AuthContext"
 import {
@@ -29,6 +30,11 @@ function App() {
                         <Route path="/questions" element={
                             <Questions />
                         } />
+                        <Route path="/stories">
+                            <Route path="new" element={
+                                <CreateStory />
+                            } />
+                        </Route>
 
                         <Route path="*" element={<div>Not found</div>} />
                     </Routes>
