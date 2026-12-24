@@ -45,7 +45,7 @@ export default function LoginDropdown() {
 
     return (
         <Popover>
-            <PopoverTrigger render={<Button variant="link">Login</Button>} />
+            <PopoverTrigger render={<Button variant="link">Log In</Button>} />
             <PopoverContent className="w-max">
                 <Card className="border-0 shadow-none">
                     <CardHeader>
@@ -82,7 +82,7 @@ export default function LoginDropdown() {
                     </CardContent>
                     <CardFooter>
                         <Button type="submit" form="login" className="w-full">
-                            Login
+                            Log In
                         </Button>
                     </CardFooter>
                 </Card>

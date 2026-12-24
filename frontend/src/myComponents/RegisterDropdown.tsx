@@ -99,7 +99,7 @@ export default function RegisterDropdown() {
                     </CardContent>
                     <CardFooter>
                         <Button type="submit" form="register" className="w-full">
-                            Login
+                            Sign Up
                         </Button>
                     </CardFooter>
                 </Card>
