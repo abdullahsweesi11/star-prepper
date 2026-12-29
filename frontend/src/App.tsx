@@ -32,7 +32,7 @@ function App() {
                         } />
                         <Route path="/stories">
                             <Route path="new" element={
-                                <CreateStory />
+                                <CreateStory title="My Story Title" description="A brief description of my story." />
                             } />
                         </Route>
 
